@@ -10,6 +10,8 @@ export const SITE = {
   gbp: 'https://maps.google.com/?cid=15570192574689578781',
   // Google Analytics 4 ölçüm kimliği; yalnızca ziyaretçi çerez bildiriminde "Kabul" derse yüklenir
   ga4: 'G-ZGH16MBWW6',
+  // Google Tag Manager kapsayıcısı (şimdilik yalnızca Conversion Linker); yine yalnızca "Kabul" sonrası, sayfa boştayken yüklenir
+  gtm: 'GTM-MHPSHSR4',
   locality: 'Alanya',
   region: 'Antalya',
   // Alanya merkezinin koordinatı (gösterim ve JSON-LD için)
@@ -48,6 +50,9 @@ export const LEGAL = {
  */
 export const FORM_ACTION: string = '';
 
+// Yılbaşı dönemi: logodaki Noel Baba şapkası. Ocak bitince false yapın.
+export const XMAS = true;
+
 export const wa = (text = 'Merhaba, bilgi almak istiyorum.') =>
   `https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(text)}`;
 
@@ -55,6 +60,7 @@ export const wa = (text = 'Merhaba, bilgi almak istiyorum.') =>
 export const NAV = [
   { href: '/drone/', label: 'Drone', alt: '120 m', voice: 'wide' },
   { href: '/dugun/', label: 'Düğün', alt: '1,7 m', voice: 'serif' },
+  { href: '/yilbasi-kampanyasi/', label: 'Yılbaşı kampanyası', short: 'Kampanya', alt: '1,5 m', voice: 'serif' },
   { href: '/hizmetler/', label: 'Hizmetler', alt: '1 m', voice: 'wide' },
   { href: '/galeri/', label: 'Galeri', alt: '0,9 m', voice: 'wide' },
   { href: '/ekipman/', label: 'Ekipman', alt: '0,8 m', voice: 'wide' },

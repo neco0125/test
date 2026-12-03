@@ -2,8 +2,9 @@
 title: "Düğün sonrası çekim (after day) nedir?"
 description: "Düğün sonrası çekim (after day), gelinlik ve damatlıkla düğünden sonraki bir günde yapılan çift çekimidir. Ne zaman, nerede ve nasıl planlanır?"
 date: 2026-11-12
+updated: 2026-12-01
 category: "Düğün Planlaması"
-readingTime: 4
+readingTime: 6
 cta: "Düğün sonrası çekim için aklınızdaki yeri ve tarihi yazın. Işık saatine göre planı birlikte kuralım."
 waText: "Merhaba, düğün sonrası (after day) çekimi hakkında bilgi almak istiyorum."
 related: ["dugun-cift-pozlari", "alanya-dis-cekim-mekanlari", "drone-dugun-cekimi"]
@@ -30,11 +31,36 @@ Bu çekimde gelinliğin kirlenmesinden korkulmaz. Su kenarına girilebilir, kaya
 
 İkisi birbirinin yerine geçmez. Düğün günü çekimi o günün duygusunu, after day ise daha sakin ve daha cesur kareleri verir.
 
+## Düğün günü mü, önce mi, sonra mı?
+
+Çift çekimini düğün günü, düğünden önceki bir gün ya da düğünden sonra yapabilirsiniz. Karar, düğün gününün ne kadar dolu olduğuna, mevsime ve gelinliğin düğünden önce görülmesini isteyip istemediğinize bağlı.
+
+| Seçenek | Kime uyar | Artısı | Dikkat edilecek nokta |
+|---|---|---|---|
+| Düğün günü | Programı sade, mekânı çekim yerine yakın çiftler | Saç, makyaj ve kıyafet bir kez hazırlanır | Saat sıkışık, gecikme olursa ışık kaçar |
+| Düğünden önce | Birden çok yer ve rahat bir gün isteyenler | Acele yok, hava bozarsa gün değiştirilir | Gelinlik önceden görülür, saç ve makyaj iki kez yapılır |
+| Düğünden sonra | Gelinliği düğün gününe saklamak isteyenler | Stres geride kalmıştır, su ve kum serbest | Gelinliğin temizliği ve yorgunluk hesaba katılmalı |
+
+Düğün günü çekecekseniz çekim yerini hazırlık yerine ya da düğün mekânına yakın seçin. Kuaför gecikir, yol uzar ve çekime ayrılan sürenin bir kısmı arabada geçer. Düğünden önceki çekimi davetiyeyle birleştirmek isterseniz [Save the Date nedir](/blog/save-the-date-nedir/) yazısına bakın.
+
 ## Ne zaman yapılır?
 
 Genellikle düğünden birkaç gün ile birkaç hafta sonra. Çok geç bırakılırsa gelinlik saklanmış, çiftin enerjisi dağılmış olabilir. Balayı Alanya'da ya da Antalya'da geçiyorsa balayının bir akşamı çok uygun bir zaman.
 
 Saati gün batımına göre seçin. Alanya'da ay ay gün batımı saatleri [Alanya gün batımı saatleri](/blog/alanya-gun-batimi-saatleri/) yazısında var.
+
+## Alanya'da hangi mevsim nasıl geçer?
+
+Alanya'da çift çekimi yıl boyunca yapılabiliyor ama her mevsimin kendi zorluğu var:
+
+| Mevsim | Işık ve hava | Dikkat edilecek nokta |
+|---|---|---|
+| İlkbahar | Hava ılık, doğa yeşil | Yağmur için yedek gün tutun |
+| Yaz | Gün uzun, güneş geç batar | Sıcak ve nem yüksek, sahiller ve Kale kalabalık |
+| Sonbahar | Deniz hâlâ ılık, ışık erken yumuşar | Gün kısaldığı için çekimi erkene alın |
+| Kış | Sahiller sakin, açık günlerde ışık temiz | Yağmur ve rüzgâr ihtimali yüksek, güneş erken batar |
+
+Yazın arka planda tatilcilerin görünmesini istemiyorsanız sabahın erken saatini de düşünün. Güneş yeni doğmuşken plajlar çoğu zaman boş, hava serin olur. Mevsimin düğün gününü nasıl etkilediğini [Alanya düğün fotoğrafçısı](/blog/alanya-dugun-fotografcisi/) yazısında, kışa özgü planı da [Alanya'da kış düğünü](/blog/alanya-kis-dugunu/) yazısında anlattık.
 
 ## Nerede yapılır?
 

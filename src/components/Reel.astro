@@ -5,10 +5,9 @@ import { SITE, pad2 } from '../config';
 import { langOf, type XLang } from '../i18n';
 
 interface Props {
-  /** VideoObject JSON-LD yazılsın (yalnızca bir sayfada: /drone/) */
+  /** Artık kullanılmıyor: VideoObject yalnızca /galeri/<id>/ izleme sayfalarında (burada video tıklanınca iner, Google izleme sayfası saymıyordu) */
   schema?: boolean;
 }
-const { schema = false } = Astro.props;
 import posterOtel from '../assets/img/poster-otel.jpg';
 import posterHam from '../assets/img/poster-ham.jpg';
 import posterKurgu from '../assets/img/poster-kurgu.jpg';
@@ -44,26 +43,11 @@ const clips = await Promise.all(
   }),
 );
 const first = clips[0];
-const ld = schema
-  ? await Promise.all(
-      CLIPS.map(async (c) => ({
-        '@context': 'https://schema.org',
-        '@type': 'VideoObject',
-        name: `${T.ld}: ${c.name.toLowerCase()}`,
-        description: `${c.alt}. ${c.meta}.`,
-        thumbnailUrl: new URL((await getImage({ src: c.poster, width: 1280, format: 'jpg', quality: 72 })).src, SITE.url).href,
-        contentUrl: `${SITE.url}/media/${c.id}.mp4`,
-        uploadDate: '2026-11-12T12:00:00+03:00',
-        duration: `PT${Number(c.len.split(':')[1])}S`,
-        inLanguage: lang,
-        publisher: { '@id': `${SITE.url}/#isletme` },
-      })),
-    )
-  : [];
+// Her klibin kendi izleme sayfası (/galeri/<id>/, Türkçe): Google'ın video sayfalarını bulması için düz bağlantı
+const WATCH = { tr: 'Videoların sayfaları', en: 'Video pages (Turkish)', ru: 'Страницы видео (на турецком)', uk: 'Сторінки відео (турецькою)' }[lang];
 const SIZES = '(min-width: 92rem) 1040px, (min-width: 56rem) 72vw, calc(100vw - 36px)';
 ---
 
-{ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 <div class="reel">
   <div class="stage" data-stage>
     <img src={first.src} srcset={first.srcset} sizes={SIZES} width="1280" height="720" alt={first.alt} loading="lazy" decoding="async" />
@@ -88,4 +72,7 @@ const SIZES = '(min-width: 92rem) 1040px, (min-width: 56rem) 72vw, calc(100vw - 
     }
   </ol>
   <p class="reel__note copy">{T.note}</p>
+  <p class="reel__watch mono">
+    {WATCH}: {clips.map((c, i) => <>{i > 0 && ' · '}<a href={`/galeri/${c.id}/`} hreflang={lang === 'tr' ? undefined : 'tr'}>{c.name}</a></>)}
+  </p>
 </div>

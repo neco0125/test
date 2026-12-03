@@ -2,9 +2,9 @@
 title: "Antalya'da düğün fotoğrafçısı seçimi"
 description: "Antalya ve Alanya'da düğün fotoğrafçısı nasıl seçilir? Tam albüm, stil uyumu, sözleşme, teslim tarihi ve görüşmede sorulacak sorular."
 date: 2026-04-15
-updated: 2026-11-12
+updated: 2026-12-01
 category: "Rehber"
-readingTime: 4
+readingTime: 5
 cta: "Antalya ya da Alanya'da düğününüz varsa tarihi yazın. Örnek bir düğünü baştan sona gösterelim."
 waText: "Merhaba, düğün fotoğrafçısı hakkında bilgi almak istiyorum."
 ---
@@ -53,6 +53,29 @@ Fiyatı en çok çekim süresi, videonun ve drone'un pakete girip girmediği, d�
 - Sosyal medya için dikey kesim veriyor musunuz?
 
 İletişim de portfolyo kadar önemli. Düğünden önce en az bir kez yüz yüze ya da görüntülü konuşun. Sorularınıza açık cevap alıyor musunuz, buna bakın. Alanya'yı bilen bir fotoğrafçı mekân keşfinde ve ışık planında işinizi kolaylaştırır.
+
+## Alanya'da görüşmede ayrıca sorun
+
+Düğününüz Alanya'daysa listeye dört soru daha ekleyin. Hepsi bölgenin yaz yoğunluğundan, uzun kıyı şeridinden ve turistik alanların kurallarından çıkıyor.
+
+1. O gün başka bir işiniz var mı? Yaz sezonunda bazı ekipler aynı gün sabah bir dış çekim, akşam bir düğün alabiliyor. Bu tek başına sorun değil ama düğününüze kimin, saat kaçta geleceğini bilmeniz gerekir.
+2. Mekânlar arasındaki yolu hesaba kattınız mı? Alanya kıyı boyunca uzanır. Hazırlık Mahmutlar'da, düğün Konaklı'da olabilir ve yaz trafiğinde bu yol uzar. Fotoğrafçı akışı çıkarırken her yolculuğu ayrı yazmalı. Örnek bir plan [düğün günü akışı](/blog/dugun-gunu-akisi/) yazısında.
+3. Kale ya da müze alanında çekim yapılabilir mi? İç Kale, Ehmedek ve Kızıl Kule müze alanı. Otellerin ve özel plajların da kendi kuralları olabiliyor. Kurallar değişebildiği için tarih kesinleşmeden mekâna ya da müzeye sorun. Kale için notları [Alanya Kalesi'nde dış çekim](/blog/alanya-kalesi-dis-cekim/) yazısında topladık.
+4. Yabancı misafirlerle nasıl anlaşılacak? Alanya'daki düğünlere yurt dışından akrabalar ya da burada yaşayan yabancı arkadaşlar gelebiliyor. Aile fotoğraflarında herkesi sıraya dizmek için iki dili bilen bir akrabayı görevlendirmek o bölümü hızlandırır. Uzaktan planlama için [yurt dışından Alanya'da düğün](/blog/yurt-disindan-alanyada-dugun/) yazısına bakabilirsiniz.
+
+Mekân tipi, mevsim ve dış çekim yeri gibi bölgeye özgü notlar [Alanya düğün fotoğrafçısı](/blog/alanya-dugun-fotografcisi/) yazısında.
+
+## Hangi işaretler sizi durdurmalı?
+
+Görüşmede şunlardan biriyle karşılaşırsanız karar vermeden önce bir kez daha düşünün:
+
+- Tam bir düğün gösterilmiyor, yalnızca seçilmiş kareler var.
+- Fiyat ve kapsam yazıya dökülmüyor, her şey telefonda konuşuluyor.
+- Sözleşme yok ya da teslim tarihi boş bırakılıyor.
+- Düğün günü kimin geleceği belli değil.
+- Her soruya "sorun olmaz" deniyor ama nasıl yapılacağı anlatılmıyor.
+
+İyi bir fotoğrafçı mekânı, akışı ve ışığı sizden önce sorar. Görüşmede soruların çoğu ondan geliyorsa doğru yoldasınız.
 
 ## Sık sorulanlar
 

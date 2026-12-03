@@ -35,7 +35,9 @@ const CORE_RANGE = ['U+0020-007E', 'U+00A0', 'U+00A9', 'U+00AB', 'U+00B0', 'U+00
 const TR_RANGE = ['U+011E-011F', 'U+0130', 'U+015E-015F'];
 const CYR_RANGE = ['U+0401', 'U+0404', 'U+0406-0407', 'U+0410-044F', 'U+0451', 'U+0454', 'U+0456-0457', 'U+0490-0491', 'U+2116'];
 const font = (file) => `./src/assets/fonts/${file}.woff2`;
-const face = { weight: '400 900', style: 'normal', stretch: '100% 125%', display: 'optional' };
+// display 'fallback': en çok ~100 ms bekle, 3 sn içinde gelirse yazı tipine geç.
+// 'optional' ilk ziyarette dosya ~100 ms geç kalınca sayfayı tamamen Arial'de bırakıyordu (yeni gelen herkes Archivo'yu göremiyordu).
+const face = { weight: '400 900', style: 'normal', stretch: '100% 125%', display: 'fallback' };
 
 export default defineConfig({
   site: 'https://www.necipbozdemir.com',

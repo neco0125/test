@@ -2,6 +2,7 @@
 title: "Düğün günü akışı: örnek zaman çizelgesi"
 description: "Düğün günü akışı nasıl kurulur? Hazırlıktan ilk dansa örnek zaman çizelgesi, gün batımına göre tören saati, araya bırakılacak paylar ve sık yapılan hatalar."
 date: 2026-11-12
+updated: 2026-12-01
 category: "Düğün Planlaması"
 readingTime: 5
 cta: "Düğün tarihinizi ve mekânınızı yazın. Gün batımı saatine göre akışı birlikte çıkaralım."
@@ -25,6 +26,14 @@ Bir tam gün düğün çekimi genellikle şu sırayla ilerler. Saat yazmadık, �
 | İlk dans | Gece | Dans, konfeti, çıkış |
 
 Bu sıra bir öneri. Bazı çiftler ilk bakış yapmaz, bazıları töreni akşama koyar. Önemli olan, çift çekiminin günün en iyi ışığına denk gelmesi.
+
+## Düğün hikâyesi nedir?
+
+Düğün hikâyesi, düğün gününün sabah hazırlıktan gece son dansa kadar sırasıyla fotoğraf ve videoyla anlatılmasıdır. Yukarıdaki tablo bu hikâyenin sahne listesi gibi okunabilir. Askıdaki gelinlik, damadın kravatı, aile evindeki vedalaşma, nikâhtaki imza ve ilk dans aynı hikâyenin parçaları. Amaç, yıllar sonra bakıldığında günü baştan sona aynı sırayla hatırlamak.
+
+"Düğün hikâyesi" adı bazı ekiplerde kısa bir video için de kullanılıyor. Teklif alırken neyin kastedildiğini sorun. Bizde hikâyenin video tarafı iki parçadan oluşuyor: kesintisiz düğün filmi ve sosyal medya için Reels klip. Farklarını [düğün klibi mi düğün filmi mi](/blog/dugun-klibi-mi-dugun-filmi-mi/) yazısında anlattık.
+
+Düğünden önce ya da sonra ayrı bir günde yapılan dış çekim ve save the date ise bu hikâyenin dışında kalır. Dış çekimi düğün günü mü, önce mi, sonra mı yapacağınızı [düğün sonrası çekim](/blog/dugun-sonrasi-cekim/) yazısında karşılaştırdık.
 
 ## Akışı gün batımından geriye doğru kurun
 
@@ -85,6 +94,10 @@ Gece bölümü ilk dans, pasta, konfeti ve çıkışla biter. Bu bölüm düğü
 ### Düğün günü akışı nasıl hazırlanır?
 
 Gün batımı saatinden geriye doğru. Önce çift çekimi altın saate konur, sonra tören, ilk bakış ve hazırlık bunun öncesine yerleştirilir. Her bölümün arasına yol ve gecikme payı eklenir.
+
+### Düğün hikâyesi ne demek?
+
+Düğün gününün hazırlıktan son dansa kadar sırasıyla fotoğraf ve videoyla anlatılması. Bazı ekipler bu adı kısa bir video için kullandığı için teklif alırken kapsamı sorun.
 
 ### Tam gün düğün çekimi nerede başlar?
 
