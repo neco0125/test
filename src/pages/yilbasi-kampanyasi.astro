@@ -294,32 +294,24 @@ const faq = {
   }
   /* Telefon: başlık, %50 ve buton ilk ekrana sığsın */
   @media (max-width: 47.99rem) {
-    /* İki kare yan yana, kırpılmadan: kare (1:1) + dikey (4:5) = 1,8 yükseklik genişliği doldurur */
+    /* Telefonda tek kare: ilk fotoğraf (önden yüklenen, hızlı) 4:3 kadrajda; çift ve fotoğrafçı kadrajda kalır.
+       Diğer kare gizli, lazy olduğu için hiç indirilmez. */
     .ny-hero :global(.phero__img) {
-      height: calc(100vw / 1.8);
+      height: 75vw;
     }
-    .ny-hero :global(.phero__img .track) {
-      display: flex;
-      height: 100%;
+    .ny-hero :global(.phero__img .slide:not(:first-child)) {
+      display: none;
     }
-    .ny-hero :global(.phero__img .slide) {
-      position: relative;
-      inset: auto;
-      flex: none;
-      height: 100%;
-      aspect-ratio: 1;
+    .ny-hero :global(.phero__img .slide:first-child) {
       opacity: 1;
       animation: none;
       transform: none;
     }
-    .ny-hero :global(.phero__img .slide:nth-child(2)) {
-      aspect-ratio: 4 / 5;
-    }
-    .ny-hero :global(.phero__img .slide--copy) {
-      display: none;
+    .ny-hero :global(.phero__img .slide:first-child img) {
+      object-position: 50% 45%;
     }
     .ny-hero .phero__body {
-      padding-top: calc(var(--hd-h) + 100vw / 1.8 - 3.5rem);
+      padding-top: calc(var(--hd-h) + 75vw - 5rem);
       padding-bottom: 2.5rem;
     }
     .ny-hero h1 {
@@ -348,12 +340,15 @@ const faq = {
   }
   /* Kısa ekranlı telefonlar: çerez uyarısı butonu örtmesin (fotoğraf kırpılmaz, yazı sıkılaşır) */
   @media (max-width: 47.99rem) and (max-height: 47.5rem) {
+    .ny-hero :global(.phero__img) {
+      height: 56.25vw;
+    }
     .ny-hero h1 {
       margin-top: 0.5rem;
       font-size: 0.86em;
     }
     .ny-hero .phero__body {
-      padding-top: calc(var(--hd-h) + 100vw / 1.8 - 4.75rem);
+      padding-top: calc(var(--hd-h) + 56.25vw - 4.5rem);
     }
     .ny-deal__n {
       font-size: 3rem;
