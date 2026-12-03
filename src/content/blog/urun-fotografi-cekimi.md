@@ -63,7 +63,7 @@ Katalog ve baskı için yüksek çözünürlük işe yarar. Kırpma payı bırak
 - Tekstil ve hazır giyim: [giyim ürün fotoğrafı](/blog/giyim-urun-fotografi/)
 - Menü ve tabaklar: [yemek fotoğrafı çekimi](/blog/yemek-fotografi-cekimi/)
 
-Ürünü hareket hâlinde göstermek isterseniz [ürün tanıtım videosu](/blog/urun-tanitim-videosu/) yazısına bakın. E-ticaret ve katalog için stüdyo ve kullanım anı fotoğrafları [hizmetler](/hizmetler/#kurumsal) sayfasında.
+Ürünü hareket hâlinde göstermek isterseniz [ürün tanıtım videosu](/blog/urun-tanitim-videosu/) yazısına bakın. E-ticaret ve katalog için ürün ve kullanım anı fotoğrafları [hizmetler](/hizmetler/#kurumsal) sayfasında.
 
 ## Sık sorulanlar
 

@@ -18,8 +18,11 @@ interface Props {
   vertical?: boolean;
   /** Kapakta video döngüsü yerine GIF (public/ yolu) */
   gif?: string;
+  /** Galerideki izleme sayfasının kimliği (/galeri/<id>/): Google'ın video sayfasını bulması için bağlantı */
+  watch?: string;
 }
-const { poster, alt, title, text, meta, len, src, pv, vertical = false, gif } = Astro.props;
+const { poster, alt, title, text, meta, len, src, pv, vertical = false, gif, watch } = Astro.props;
+const WATCH = { tr: 'Videonun sayfası', en: 'Video page (Turkish)', ru: 'Страница видео (на турецком)', uk: 'Сторінка відео (турецькою)' }[langOf(Astro.url.pathname)];
 
 const L = { tr: ['Örnek iş', 'Videoyu sesli oynat'], en: ['Sample work', 'Play the video with sound'], ru: ['Пример работы', 'Смотреть видео со звуком'], uk: ['Приклад роботи', 'Дивитися відео зі звуком'] }[langOf(Astro.url.pathname)];
 const widths = vertical ? [360, 540, 720] : [640, 960, 1280];
@@ -35,6 +38,7 @@ const [w, h] = vertical ? [720, 1280] : [1280, 720];
     <p class="case__t">{title}</p>
     <p class="case__txt">{text}</p>
     <p class="case__meta mono">{meta}</p>
+    {watch && <p class="case__watch mono"><a href={`/galeri/${watch}/`}>{WATCH} <span aria-hidden="true">→</span></a></p>}
   </figcaption>
   <div class="stage case__stage">
 {src ? (

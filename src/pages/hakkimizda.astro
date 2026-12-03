@@ -4,8 +4,6 @@ import Pic from '../components/Pic.astro';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Ground from '../components/Ground.astro';
-import Team from '../components/Team.astro';
-import yusufPhoto from '../assets/img/yusuf-balkan.jpg';
 import { SITE, pad2 } from '../config';
 import portrait from '../assets/img/necip-portre.jpg';
 
@@ -44,20 +42,9 @@ const person = {
   knowsAbout: ['Drone çekimi', 'Düğün fotoğrafçılığı', 'Düğün videosu', 'Tanıtım filmi', 'Instagram Reels'],
   sameAs: [SITE.instagram],
 };
-const yusufImg = await getImage({ src: yusufPhoto, width: 400, format: 'jpg', quality: 80 });
-const yusuf = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `${SITE.url}/hakkimizda/#yusuf`,
-  name: 'Yusuf Balkan',
-  jobTitle: 'Fotoğraf ve video',
-  url: `${SITE.url}/hakkimizda/#ekip`,
-  image: new URL(yusufImg.src, SITE.url).href,
-  worksFor: { '@id': `${SITE.url}/#isletme` },
-};
 ---
 
-<Base title="Hakkımızda: Alanya’da fotoğraf ve video" description={description} crumbs={crumbs} schema={[schema, person, yusuf]} serifAbove>
+<Base title="Hakkımızda: Alanya’da fotoğraf ve video" description={description} crumbs={crumbs} schema={[schema, person]} serifAbove>
   <PageHead title="Hakkımızda" sub="kameranın arkası." crumbs={crumbs} />
 
   <section class="chap t-night" aria-labelledby="a1" style="padding-top:0">
@@ -90,7 +77,6 @@ const yusuf = {
     </div>
   </section>
 
-  <Team />
 
   <section class="chap t-ivory" aria-labelledby="a2">
     <div class="wrap">

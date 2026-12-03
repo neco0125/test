@@ -26,7 +26,7 @@ Sık verilen öneri hamileliğin 28. ile 34. haftaları arası. Bu dönemde kar�
 | Görüntü | Sade fon, karın ve yüz ön planda | Deniz, doğa, gün batımı |
 | Mevsim | Her mevsim | İlkbahar ve sonbahar daha rahat |
 
-Biz hamilelik fotoğraflarını stüdyoda ya da dış mekânda çekiyoruz. Alanya ve Antalya'da dışarıda çekmek isterseniz yer önerileri [Alanya ve Antalya dış çekim yerleri](/blog/alanya-dis-cekim-mekanlari/) yazısında. Sahil ve doğa alanlarında oturulacak bir yer ve gölge olması önemli.
+Stüdyomuz yok; hamilelik fotoğraflarını dış mekânda ya da sizin seçtiğiniz bir mekânda, örneğin evinizde çekiyoruz. Alanya ve Antalya'da dışarıda çekmek isterseniz yer önerileri [Alanya ve Antalya dış çekim yerleri](/blog/alanya-dis-cekim-mekanlari/) yazısında. Sahil ve doğa alanlarında oturulacak bir yer ve gölge olması önemli.
 
 ## Saat seçimi
 

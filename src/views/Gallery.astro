@@ -20,13 +20,14 @@ const items = await Promise.all(
   GALLERY.map(async (g) => {
     const widths = g.vertical ? [360, 540, 720] : [480, 720, 960, 1280];
     const imgs = await Promise.all(widths.map((width) => getImage({ src: g.poster, width, format: 'avif', quality: 44 })));
-    const thumb = await getImage({ src: g.poster, width: g.vertical ? 720 : 1280, format: 'jpg', quality: 72 });
-    return { ...g, img: imgs[1].src, srcset: imgs.map((im, i) => `${im.src} ${widths[i]}w`).join(', '), thumb: thumb.src };
+    return { ...g, img: imgs[1].src, srcset: imgs.map((im, i) => `${im.src} ${widths[i]}w`).join(', ') };
   }),
 );
 const SIZES = '(min-width: 72rem) 30vw, (min-width: 40rem) 46vw, 92vw';
-const dur = (len: string) => `PT${Number(len.split(':')[0]) * 60 + Number(len.split(':')[1])}S`;
 
+// Liste yalnızca izleme sayfalarını gösterir. VideoObject burada değil, /galeri/<id>/ sayfalarında:
+// bu sayfada video tıklanmadan yüklenmediği için Google "izleme sayfası değil" diye eliyordu,
+// ayrıca aynı videoya farklı kapak adresleri veriliyordu.
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -39,25 +40,8 @@ const schema = {
     itemListElement: items.map((g, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      item: !g.src && !g.pv ? {
-        // Videosuz kutu: hareketli görsel
-        '@type': 'ImageObject',
-        ...(lang === 'tr' ? { url: `${SITE.url}/galeri/${g.id}/` } : {}),
-        name: g.title[lang],
-        description: `${g.alt[lang]}. ${g.meta[lang]}.`,
-        contentUrl: new URL(g.gif!.replace(/\.gif$/, '.webp'), SITE.url).href,
-        thumbnailUrl: new URL(g.thumb, SITE.url).href,
-      } : {
-        '@type': 'VideoObject',
-        ...(lang === 'tr' ? { '@id': `${SITE.url}/galeri/${g.id}/#video`, url: `${SITE.url}/galeri/${g.id}/` } : {}),
-        name: g.title[lang],
-        description: `${g.alt[lang]}. ${g.meta[lang]}.`,
-        thumbnailUrl: new URL(g.thumb, SITE.url).href,
-        contentUrl: new URL((g.src ?? g.pv)!, SITE.url).href,
-        uploadDate: '2026-11-12T12:00:00+03:00',
-        duration: dur(g.len),
-        publisher: { '@id': `${SITE.url}/#isletme` },
-      },
+      url: `${SITE.url}/galeri/${g.id}/`,
+      name: g.title[lang],
     })),
   },
 };
@@ -73,7 +57,8 @@ const schema = {
             {g.src ? (
               <a
                 class="stage__play case__a"
-                href={g.src}
+                href={`/galeri/${g.id}/`}
+                data-v={g.src}
                 data-inline
                 data-sound={g.sound ? '' : undefined}
                 data-pv={g.gif ? undefined : g.pv}

@@ -1,0 +1,389 @@
+---
+// Yılbaşı kampanyası (landing) sayfası. Yalnızca Türkçe; menüde Düğün'ün altında.
+// Olgu kilidi: fiyat, sayı, deneyim yılı, lisans/sigorta, yorum, teslim süresi yazılmaz.
+// İstisna: "kışa özel %50 indirim" sahibin kendi kararı (03.12.2026), yalnızca bu sayfada.
+import Base from '../layouts/Base.astro';
+import HeroSlides from '../components/HeroSlides.astro';
+import HeroPreload from '../components/HeroPreload.astro';
+import Faq from '../components/Faq.astro';
+import Ground from '../components/Ground.astro';
+import { SITE, pad2, wa } from '../config';
+import { WEDDING_SLIDES } from '../data/btsSlides';
+
+const title = 'Yılbaşı kampanyası: düğün çekiminde kışa özel %50 indirim, Alanya';
+const description =
+  'Alanya ve Antalya’da düğün fotoğrafı, düğün filmi ve klibinde kışa özel %50 indirim. Kampanyadan yararlanmak için düğün tarihinizi şimdiden alın.';
+const crumbs = [
+  { name: 'Düğün', href: '/dugun/' },
+  { name: 'Yılbaşı kampanyası', href: '/yilbasi-kampanyasi/' },
+];
+const slides = WEDDING_SLIDES('tr');
+const waNY = 'Merhaba, yılbaşı kampanyasından yararlanmak için düğün tarihimizi almak istiyoruz.';
+
+// Düğün gününde çekilenler (organizasyon yok, yalnızca çekim)
+const SHOOT = [
+  {
+    name: 'Düğün fotoğraf çekimi',
+    text: 'Hazırlıktan son dansa kadar. Poz istemeden, günün kendi akışında çekeriz.',
+    ask: 'yılbaşı kampanyasıyla düğün fotoğraf çekimi',
+  },
+  {
+    name: 'Baştan sona video çekimi',
+    text: 'İlk girişten son ana kadar kesintisiz kayıt. Nikâh ve konuşmalar ayrı mikrofonla alınır, videoda net duyulur.',
+    ask: 'yılbaşı kampanyasıyla baştan sona düğün videosu',
+  },
+  {
+    name: 'Düğün klibi',
+    text: '1-2 dakika. Sosyal medyada paylaşmak için müzikle Reels olarak kurgulanır.',
+    ask: 'yılbaşı kampanyasıyla düğün klibi',
+  },
+];
+
+// Kışın çekim: ışık ve ses (yalnızca kamera tarafı)
+const WINTER = [
+  {
+    name: 'Gün batımı ışığı',
+    text: 'Aralıkta Alanya’da güneş 17.40 civarında batıyor. Dış kareleri bu yumuşak ışıkta çekeriz.',
+    link: { href: '/blog/alanya-gun-batimi-saatleri/', label: 'Ay ay gün batımı saatleri' },
+  },
+  {
+    name: 'Salon ışığında net kareler',
+    text: 'Kış düğünlerinde gecenin çoğu salonda geçer. Loş ışıkta da temiz, gürültüsüz kareler için çekimi ona göre yaparız.',
+  },
+  {
+    name: 'Yılbaşı ışıkları fonda',
+    text: 'Ağaç süsleri ve ışıklar akşam karelerinin arka planında yeni yıl havası verir.',
+  },
+];
+
+const FAQ = [
+  {
+    q: 'Kampanyadan nasıl yararlanırız?',
+    a: 'Düğün tarihinizi ve yerini WhatsApp’tan yazın. Takvimimize bakıp hemen dönelim. Tarih, yazılı sözleşmeyle kesinleşir.',
+  },
+  {
+    q: 'Yılbaşı gecesi düğün çekiyor musunuz?',
+    a: 'Tarihinizi yazın, o gece için takvimimize bakalım. Uygunsa aynı gün yazılı sözleşmeye geçeriz.',
+  },
+  {
+    q: 'Gelecek yılın düğünü için şimdiden tarih alabilir miyiz?',
+    a: 'Evet. Tarihi, yeri ve istediğiniz çekimi yazmanız yeterli.',
+  },
+  {
+    q: 'Teslimde neler var?',
+    a: 'Düğün fotoğrafları, ilk girişten son ana kadar kesintisiz düğün videosu ve 1-2 dakikalık klip. Her şey 4K çekilir, yatay 16:9 ve dikey 9:16 teslim edilir.',
+  },
+];
+
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Yılbaşı kampanyası: düğün fotoğraf ve video çekimi',
+  serviceType: 'Düğün fotoğrafı ve videosu',
+  description,
+  areaServed: [
+    { '@type': 'City', name: 'Alanya' },
+    { '@type': 'City', name: 'Antalya' },
+  ],
+  provider: { '@id': `${SITE.url}/#isletme`, '@type': 'ProfessionalService', name: SITE.name, telephone: SITE.phoneE164 },
+  url: `${SITE.url}/yilbasi-kampanyasi/`,
+};
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base title={title} description={description} crumbs={crumbs} schema={[service, faq]} altimeter serifAbove overlay>
+  <HeroPreload slot="preload" src={slides[0].src} />
+  <section class="phero phero--w ny-hero t-night" aria-labelledby="ny-h">
+    <HeroSlides slides={slides} />
+    <div class="ny-snow" aria-hidden="true"></div>
+    <div class="phero__body wrap">
+      <p class="ny-tag mono"><span class="ny-star" aria-hidden="true"></span>Kışa özel kampanya</p>
+      <h1 id="ny-h">
+        <span class="sr">Düğün fotoğraf ve video çekiminde </span>
+        <span class="wide xl">Yılbaşı</span>
+        <span class="serif">kampanyası.</span>
+      </h1>
+      <p class="ny-deal" aria-label="Yüzde elli indirim">
+        <span class="ny-deal__n" aria-hidden="true">%50</span>
+        <span class="ny-deal__t mono" aria-hidden="true">indirim</span>
+      </p>
+      <p class="lead">Siz de fırsatlardan yararlanmak için düğün tarihinizi şimdiden alın. Alanya ve Antalya’da düğün çekiminde kışa özel %50 indirim.</p>
+      <div class="cta-row ny-cta">
+        <a class="btn" href={wa(waNY)} rel="noopener">Tarihinizi şimdi alın <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#c-h">Neler çekiyoruz <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ny-garland" aria-hidden="true"></div>
+
+  <section class="chap t-night ny-night" aria-labelledby="c-h">
+    <div class="ny-snow ny-snow--soft" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="chap__hd">
+        <p class="alt-tag mono"><b>ALT 1,7 m</b> Düğün</p>
+        <h2 id="c-h" style="display:grid">
+          <span class="wide l">Düğün gününüzde</span>
+          <span class="serif l" style="padding-left:clamp(1rem,8vw,9rem)">ne çekiyoruz.</span>
+        </h2>
+        <p class="lead">Hepsi 4K çekilir, yatay 16:9 ve dikey 9:16 teslim edilir.</p>
+      </div>
+      <ul class="rows">
+        {
+          SHOOT.map((s, i) => (
+            <li class="row">
+              <span class="row__no mono">{pad2(i + 1)}</span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <a class="row__go" href={wa(`Merhaba, ${s.ask} için teklif almak istiyoruz.`)} rel="noopener">
+                Teklif al<span class="sr">: {s.name}</span> <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="chap t-ivory" aria-labelledby="k-h">
+    <div class="wrap">
+      <div class="chap__hd">
+        <p class="alt-tag mono"><b>ALT 1 m</b> Kış</p>
+        <h2 id="k-h" style="display:grid">
+          <span class="serif l">Kışın</span>
+          <span class="wide l" style="padding-left:clamp(1rem,8vw,9rem)">nasıl çekiyoruz.</span>
+        </h2>
+      </div>
+      <ol class="rows">
+        {
+          WINTER.map((w, i) => (
+            <li class="row row--3">
+              <span class="row__no mono">{pad2(i + 1)}</span>
+              <h3>{w.name}</h3>
+              <p>
+                {w.text}
+                {w.link && (
+                  <span class="row__read">
+                    Okuyun: <a href={w.link.href}>{w.link.label}</a>
+                  </span>
+                )}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="chap t-night" aria-labelledby="f-h">
+    <div class="wrap split">
+      <div>
+        <p class="alt-tag mono"><b>ALT 0,5 m</b> Sorular</p>
+        <h2 class="serif l" id="f-h" style="margin-top:1.25rem">Sık sorulanlar</h2>
+        <p class="copy" style="margin-top:1.25rem">
+          Düğün çekiminin tamamı <a href="/dugun/">düğün sayfasında</a>. Klip ile film farkı için <a href="/blog/dugun-klibi-mi-dugun-filmi-mi/">bu yazı</a>.
+        </p>
+      </div>
+      <Faq items={FAQ} />
+    </div>
+  </section>
+
+  <Ground waText={waNY} />
+</Base>
+
+<style>
+  /* Yılbaşı teması: gece laciverti üstünde ince kar/ışık noktaları ve kehribar bir ışık zinciri.
+     Yalnızca CSS; hareket azaltılmışsa durur. */
+  .ny-hero .phero__body {
+    position: relative;
+  }
+  /* Ş ve Ğ işaretleri iki satır arasında çarpışmasın */
+  .ny-hero h1 .serif {
+    margin-top: 0.24em;
+  }
+  .ny-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent);
+    border-radius: 999px;
+    color: var(--amber);
+    background: rgb(11 15 18 / 0.55);
+    text-shadow: 0 0 12px rgb(242 165 65 / 0.45);
+  }
+  .ny-deal {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: clamp(1rem, 2.5vw, 1.75rem);
+    color: var(--amber);
+    text-shadow: 0 0 28px rgb(242 165 65 / 0.45);
+  }
+  .ny-deal__n {
+    font-family: var(--serif);
+    font-size: clamp(4.5rem, 3rem + 7vw, 9rem);
+    line-height: 0.9;
+  }
+  .ny-deal__t {
+    font-size: clamp(0.875rem, 0.7rem + 0.6vw, 1.25rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .ny-star {
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--amber);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    box-shadow: 0 0 10px var(--amber);
+    animation: ny-twinkle 2.4s ease-in-out infinite;
+  }
+  .ny-snow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .ny-snow::before,
+  .ny-snow::after {
+    content: '';
+    position: absolute;
+    inset: -100% 0 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 20px 30px, rgb(255 255 255 / 0.85) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 90px 110px, rgb(255 255 255 / 0.7) 50%, transparent 51%),
+      radial-gradient(2px 2px at 150px 60px, rgb(242 165 65 / 0.8) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 60px 170px, rgb(255 255 255 / 0.6) 50%, transparent 51%);
+    background-size: 190px 200px;
+    animation: ny-fall 18s linear infinite;
+    will-change: transform;
+  }
+  .ny-snow::after {
+    background-size: 290px 300px;
+    opacity: 0.6;
+    animation-duration: 28s;
+  }
+  .ny-snow--soft::before,
+  .ny-snow--soft::after {
+    opacity: 0.35;
+  }
+  .ny-night {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(60rem 30rem at 85% 0%, rgb(242 165 65 / 0.12), transparent 70%),
+      var(--bg);
+  }
+  .ny-night > .wrap {
+    position: relative;
+    z-index: 1;
+  }
+  /* Işık zinciri: sarkan bir çizgi üstünde yanıp sönen ampuller */
+  .ny-garland {
+    height: 2.25rem;
+    background:
+      radial-gradient(circle at 50% 70%, var(--amber) 0 0.22rem, rgb(242 165 65 / 0.35) 0.3rem, transparent 0.6rem) 0 0 / 3rem 2.25rem repeat-x,
+      radial-gradient(ellipse 1.6rem 1rem at 50% 0, transparent 0.95rem, color-mix(in srgb, var(--ivory) 35%, transparent) 1rem, transparent 1.07rem) 0 0 / 3rem 2.25rem repeat-x,
+      #0b0f12;
+    animation: ny-glow 3s ease-in-out infinite;
+  }
+  /* Telefon: başlık, %50 ve buton ilk ekrana sığsın */
+  @media (max-width: 47.99rem) {
+    /* İki kare yan yana, kırpılmadan: kare (1:1) + dikey (4:5) = 1,8 yükseklik genişliği doldurur */
+    .ny-hero :global(.phero__img) {
+      height: calc(100vw / 1.8);
+    }
+    .ny-hero :global(.phero__img .track) {
+      display: flex;
+      height: 100%;
+    }
+    .ny-hero :global(.phero__img .slide) {
+      position: relative;
+      inset: auto;
+      flex: none;
+      height: 100%;
+      aspect-ratio: 1;
+      opacity: 1;
+      animation: none;
+      transform: none;
+    }
+    .ny-hero :global(.phero__img .slide:nth-child(2)) {
+      aspect-ratio: 4 / 5;
+    }
+    .ny-hero :global(.phero__img .slide--copy) {
+      display: none;
+    }
+    .ny-hero .phero__body {
+      padding-top: calc(var(--hd-h) + 100vw / 1.8 - 3.5rem);
+      padding-bottom: 2.5rem;
+    }
+    .ny-hero h1 {
+      margin-top: 1rem;
+    }
+    .ny-deal {
+      margin-top: 0.5rem;
+    }
+    .ny-deal__n {
+      font-size: 3.5rem;
+    }
+    .ny-hero .lead {
+      margin-top: 0.85rem;
+      font-size: 1.0625rem;
+    }
+    .ny-cta {
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .ny-cta .btn {
+      justify-content: center;
+      width: 100%;
+      min-height: 3.25rem;
+    }
+  }
+  /* Kısa ekranlı telefonlar: çerez uyarısı butonu örtmesin (fotoğraf kırpılmaz, yazı sıkılaşır) */
+  @media (max-width: 47.99rem) and (max-height: 47.5rem) {
+    .ny-hero h1 {
+      margin-top: 0.5rem;
+      font-size: 0.86em;
+    }
+    .ny-hero .phero__body {
+      padding-top: calc(var(--hd-h) + 100vw / 1.8 - 4.75rem);
+    }
+    .ny-deal__n {
+      font-size: 3rem;
+    }
+    .ny-hero .lead {
+      font-size: 1rem;
+    }
+  }
+  @keyframes ny-fall {
+    to {
+      transform: translateY(50%);
+    }
+  }
+  @keyframes ny-twinkle {
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
+  @keyframes ny-glow {
+    50% {
+      filter: brightness(1.35);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ny-snow::before,
+    .ny-snow::after,
+    .ny-star,
+    .ny-garland {
+      animation: none;
+    }
+  }
+</style>
