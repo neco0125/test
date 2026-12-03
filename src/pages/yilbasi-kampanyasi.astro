@@ -23,24 +23,19 @@ const waNY = 'Merhaba, yılbaşı kampanyasından yararlanmak için düğün tar
 // Düğün gününde çekilenler (organizasyon yok, yalnızca çekim)
 const SHOOT = [
   {
-    name: 'Düğün fotoğrafları',
+    name: 'Düğün fotoğraf çekimi',
     text: 'Hazırlıktan son dansa kadar. Poz istemeden, günün kendi akışında çekeriz.',
-    ask: 'yılbaşı kampanyasıyla düğün fotoğrafı çekimi',
+    ask: 'yılbaşı kampanyasıyla düğün fotoğraf çekimi',
   },
   {
-    name: 'Düğün filmi',
-    text: 'İlk girişten son ana kadar kesintisiz kayıt. 2-3 saatlik görüntü, nikâh ve konuşmalar ayrı mikrofonla.',
-    ask: 'yılbaşı kampanyasıyla düğün filmi çekimi',
+    name: 'Baştan sona video çekimi',
+    text: 'İlk girişten son ana kadar kesintisiz kayıt. Nikâh ve konuşmalar ayrı mikrofonla alınır, videoda net duyulur.',
+    ask: 'yılbaşı kampanyasıyla baştan sona düğün videosu',
   },
   {
     name: 'Düğün klibi',
-    text: '1-3 dakika. Sosyal medyada paylaşmak için müzikle Reels olarak kurgulanır.',
+    text: '1-2 dakika. Sosyal medyada paylaşmak için müzikle Reels olarak kurgulanır.',
     ask: 'yılbaşı kampanyasıyla düğün klibi',
-  },
-  {
-    name: 'Drone ile havadan',
-    text: 'Hava açık olduğunda mekânı ve çevresini havadan çekeriz. 4K, 50 ya da 60 fps.',
-    ask: 'yılbaşı kampanyasıyla düğün drone çekimi',
   },
 ];
 
@@ -76,7 +71,7 @@ const FAQ = [
   },
   {
     q: 'Teslimde neler var?',
-    a: 'Fotoğraflar, ilk girişten son ana kadar kesintisiz 2-3 saatlik düğün filmi ve 1-3 dakikalık klip. Her şey 4K çekilir, yatay 16:9 ve dikey 9:16 teslim edilir.',
+    a: 'Düğün fotoğrafları, ilk girişten son ana kadar kesintisiz düğün videosu ve 1-2 dakikalık klip. Her şey 4K çekilir, yatay 16:9 ve dikey 9:16 teslim edilir.',
   },
 ];
 
@@ -299,11 +294,32 @@ const faq = {
   }
   /* Telefon: başlık, %50 ve buton ilk ekrana sığsın */
   @media (max-width: 47.99rem) {
+    /* İki kare yan yana, kırpılmadan: kare (1:1) + dikey (4:5) = 1,8 yükseklik genişliği doldurur */
     .ny-hero :global(.phero__img) {
-      height: min(56vw, 18rem);
+      height: calc(100vw / 1.8);
+    }
+    .ny-hero :global(.phero__img .track) {
+      display: flex;
+      height: 100%;
+    }
+    .ny-hero :global(.phero__img .slide) {
+      position: relative;
+      inset: auto;
+      flex: none;
+      height: 100%;
+      aspect-ratio: 1;
+      opacity: 1;
+      animation: none;
+      transform: none;
+    }
+    .ny-hero :global(.phero__img .slide:nth-child(2)) {
+      aspect-ratio: 4 / 5;
+    }
+    .ny-hero :global(.phero__img .slide--copy) {
+      display: none;
     }
     .ny-hero .phero__body {
-      padding-top: calc(var(--hd-h) + min(56vw, 18rem) - 3.5rem);
+      padding-top: calc(var(--hd-h) + 100vw / 1.8 - 3.5rem);
       padding-bottom: 2.5rem;
     }
     .ny-hero h1 {
@@ -330,13 +346,20 @@ const faq = {
       min-height: 3.25rem;
     }
   }
-  /* Kısa ekranlı telefonlar: çerez uyarısı butonu örtmesin */
+  /* Kısa ekranlı telefonlar: çerez uyarısı butonu örtmesin (fotoğraf kırpılmaz, yazı sıkılaşır) */
   @media (max-width: 47.99rem) and (max-height: 47.5rem) {
-    .ny-hero :global(.phero__img) {
-      height: 36vw;
+    .ny-hero h1 {
+      margin-top: 0.5rem;
+      font-size: 0.86em;
     }
     .ny-hero .phero__body {
-      padding-top: calc(var(--hd-h) + 36vw - 3.5rem);
+      padding-top: calc(var(--hd-h) + 100vw / 1.8 - 4.75rem);
+    }
+    .ny-deal__n {
+      font-size: 3rem;
+    }
+    .ny-hero .lead {
+      font-size: 1rem;
     }
   }
   @keyframes ny-fall {
