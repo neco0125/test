@@ -60,7 +60,6 @@ export const wa = (text = 'Merhaba, bilgi almak istiyorum.') =>
 export const NAV = [
   { href: '/drone/', label: 'Drone', alt: '120 m', voice: 'wide' },
   { href: '/dugun/', label: 'Düğün', alt: '1,7 m', voice: 'serif' },
-  { href: '/yilbasi-kampanyasi/', label: 'Yılbaşı kampanyası', short: 'Kampanya', alt: '1,5 m', voice: 'serif' },
   { href: '/hizmetler/', label: 'Hizmetler', alt: '1 m', voice: 'wide' },
   { href: '/galeri/', label: 'Galeri', alt: '0,9 m', voice: 'wide' },
   { href: '/ekipman/', label: 'Ekipman', alt: '0,8 m', voice: 'wide' },
