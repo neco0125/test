@@ -357,6 +357,36 @@ const faq = {
       font-size: 1rem;
     }
   }
+  /* Dizüstü gibi alçak masaüstü ekranlar: %50 ve "Tarihinizi şimdi alın" ilk ekrana sığsın */
+  @media (min-width: 48rem) and (max-height: 56rem) {
+    .ny-hero .phero__body {
+      padding-top: calc(var(--hd-h) + 1.75rem);
+      padding-bottom: 2.5rem;
+    }
+    .ny-hero h1 {
+      margin-top: 0.75rem;
+      font-size: 0.8em;
+    }
+    .ny-deal {
+      margin-top: 0.5rem;
+    }
+    .ny-deal__n {
+      font-size: clamp(4rem, 2rem + 4vw, 6rem);
+    }
+    .ny-hero .lead {
+      margin-top: 1rem;
+    }
+    .ny-cta {
+      margin-top: 1.25rem;
+    }
+  }
+  /* "Teklif al" bağlantıları parmakla rahat basılsın */
+  .row__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+  }
   @keyframes ny-fall {
     to {
       transform: translateY(50%);
