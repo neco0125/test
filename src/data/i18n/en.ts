@@ -118,7 +118,7 @@ const en = {
       { name: 'Couple and love story', text: 'Photos for two. Also as a save-the-date shoot before the wedding, for cards and invitations.', ask: 'a couple photoshoot' },
       { name: 'Engagement', text: 'Engagement day photos, indoors at the venue or outside.', ask: 'an engagement shoot' },
       { name: 'Family', text: 'The whole family together, indoors or outdoors.', ask: 'a family photoshoot' },
-      { name: 'Maternity', text: 'Pregnancy photos in the studio or outdoors.', ask: 'a maternity shoot' },
+      { name: 'Maternity', text: 'Pregnancy photos outdoors or at a place you choose.', ask: 'a maternity shoot' },
       { name: 'Birthday', text: 'Celebration photos at children’s and adults’ birthdays.', ask: 'a birthday shoot' },
     ],
     planTag: 'Planning',
@@ -297,7 +297,7 @@ const en = {
       { name: 'Photoshoot', text: 'Holiday portraits, couples, families, maternity and birthdays.', key: 'photo' as const, hash: '' },
       { name: 'Social media and Reels', text: 'Monthly content for Instagram and TikTok: concept, shoot, edit.', key: 'services' as const, hash: '#business' },
       { name: 'Corporate film', text: 'Company and brand film. Script, shoot and post-production.', key: 'services' as const, hash: '#business' },
-      { name: 'Product photos', text: 'Studio and in-use photos for e-commerce and catalogues.', key: 'services' as const, hash: '#business' },
+      { name: 'Product photos', text: 'Product and in-use photos for e-commerce and catalogues, shot at your business.', key: 'services' as const, hash: '#business' },
     ],
     groups: [
       {
@@ -316,11 +316,11 @@ const en = {
       {
         id: 'portrait',
         title: 'Portraits and family',
-        lead: 'Family, maternity and birthday shoots. In the studio or outdoors.',
+        lead: 'Family, maternity and birthday shoots. Outdoors or at a place you choose.',
         items: [
           { name: 'Outdoor photoshoot', text: 'Portraits on the beach, in nature and at historic places in Alanya and Antalya.', ask: 'an outdoor photoshoot' },
           { name: 'Family shoot', text: 'With the whole family, indoors or outdoors.', ask: 'a family shoot' },
-          { name: 'Maternity shoot', text: 'Pregnancy photos in the studio or outdoors.', ask: 'a maternity shoot' },
+          { name: 'Maternity shoot', text: 'Pregnancy photos outdoors or at a place you choose.', ask: 'a maternity shoot' },
           { name: 'Birthday shoot', text: 'Celebration photos at children’s and adults’ birthdays.', ask: 'a birthday shoot' },
         ],
       },
@@ -333,7 +333,7 @@ const en = {
           { name: 'Instagram Reels', text: 'Vertical Reels, shot and edited. We plan the video from the opening scene to the call to action at the end.', ask: 'Instagram Reels' },
           { name: 'TikTok video', text: 'Short videos for TikTok. We look at trends before the shoot and agree the concept together.', ask: 'TikTok videos' },
           { name: 'Corporate promo film', text: 'A company, brand or product film. Script, shoot and post-production included.', ask: 'a corporate film' },
-          { name: 'Product photography', text: 'Studio and in-use photos for e-commerce, catalogues and social media. Colours stay the same across the series.', ask: 'product photography' },
+          { name: 'Product photography', text: 'Product and in-use photos for e-commerce, catalogues and social media, shot at your business. Colours stay the same across the series.', ask: 'product photography' },
           { name: 'Venue promo video', text: 'A promo video for hotels, restaurants and shops, drone included. Delivered in Booking and social media sizes.', ask: 'a venue promo video' },
         ],
       },

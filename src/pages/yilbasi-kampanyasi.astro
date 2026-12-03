@@ -8,83 +8,71 @@ import HeroPreload from '../components/HeroPreload.astro';
 import Faq from '../components/Faq.astro';
 import Ground from '../components/Ground.astro';
 import { SITE, pad2, wa } from '../config';
-import { WEDDING_RECEIVE } from '../data/content';
 import { WEDDING_SLIDES } from '../data/btsSlides';
 
 const title = 'Yılbaşı kampanyası: düğün çekiminde kışa özel %50 indirim, Alanya';
 const description =
-  'Alanya ve Antalya’da düğün, nişan, kına ve Save the Date çekiminde kışa özel %50 indirim. Kampanyadan yararlanmak için tarihinizi şimdiden alın.';
+  'Alanya ve Antalya’da düğün fotoğrafı, düğün filmi ve klibinde kışa özel %50 indirim. Kampanyadan yararlanmak için düğün tarihinizi şimdiden alın.';
 const crumbs = [
   { name: 'Düğün', href: '/dugun/' },
   { name: 'Yılbaşı kampanyası', href: '/yilbasi-kampanyasi/' },
 ];
 const slides = WEDDING_SLIDES('tr');
-const waNY = 'Merhaba, yılbaşı kampanyasından yararlanmak için tarih almak istiyorum.';
+const waNY = 'Merhaba, yılbaşı kampanyasından yararlanmak için düğün tarihimizi almak istiyoruz.';
 
-const WINTER = [
+// Düğün gününde çekilenler (organizasyon yok, yalnızca çekim)
+const SHOOT = [
   {
-    name: 'Akşam erken iniyor',
-    text: 'Aralık başında Alanya’da güneş 17.40 civarında batıyor. Dış çekimi öğleden sonraya koyarız, ışık varken salona geçeriz.',
-    link: { href: '/blog/alanya-gun-batimi-saatleri/', label: 'Ay ay gün batımı saatleri' },
+    name: 'Düğün fotoğrafları',
+    text: 'Hazırlıktan son dansa kadar. Poz istemeden, günün kendi akışında çekeriz.',
+    ask: 'yılbaşı kampanyasıyla düğün fotoğrafı çekimi',
   },
   {
-    name: 'Yılbaşı ışıkları fon olur',
-    text: 'Sokak ışıkları, ağaç süsleri ve salonun dekoru akşam karelerinin arka planına girer. Hangi köşeyi kullanacağımızı düğünden önce birlikte konuşuruz.',
+    name: 'Düğün filmi',
+    text: 'İlk girişten son ana kadar kesintisiz kayıt. 2-3 saatlik görüntü, nikâh ve konuşmalar ayrı mikrofonla.',
+    ask: 'yılbaşı kampanyasıyla düğün filmi çekimi',
   },
   {
-    name: 'Yağmura karşı plan',
-    text: 'Kışın yağmur ihtimali hep var. Dış çekim için yedek gün ya da kapalı bir mekân baştan belirlenir, gün sürprize kalmaz.',
-  },
-  {
-    name: 'Gecenin çoğu salonda',
-    text: 'Kış düğünlerinde akşam büyük ölçüde içeride geçer. Nikâhı ve konuşmaları ayrı mikrofonla kaydederiz, filmde net duyulur.',
-  },
-];
-
-const SEASON = [
-  {
-    name: 'Yılbaşı düğünü',
-    text: 'Aralık sonu ya da ocak başındaki düğününüz. İlk girişten son ana kadar kesintisiz film, fotoğraf ve 1-3 dakikalık klip.',
-    ask: 'yılbaşı dönemindeki düğünümüz',
-  },
-  {
-    name: 'Yılbaşı temalı Save the Date',
-    text: 'Işık zinciri, küçük bir ağaç, altın ya da kırmızı tonlar. Davetiye ve sosyal medya için yeni yıl havasında 2-3 saatlik çekim.',
-    ask: 'yılbaşı temalı Save the Date çekimi',
-  },
-  {
-    name: 'Nişan ve söz',
-    text: 'Yeni yıla nişanlı girmek isteyenler için. Mekânın içinde ya da dışarıda, ailenizle birlikte.',
-    ask: 'yılbaşı döneminde nişan ve söz çekimi',
-  },
-  {
-    name: 'Kına gecesi',
-    text: 'Kınayı gecenin akışını bozmadan, poz istemeden çekeriz. Türküler, tepsi ve kına anı kendi hâlinde kalır.',
-    ask: 'kına gecesi çekimi',
+    name: 'Düğün klibi',
+    text: '1-3 dakika. Sosyal medyada paylaşmak için müzikle Reels olarak kurgulanır.',
+    ask: 'yılbaşı kampanyasıyla düğün klibi',
   },
   {
     name: 'Drone ile havadan',
-    text: 'Hava açık olduğunda mekânı, sahili ya da kaleyi havadan çekeriz. Drone görüntüsü 4K, 50 ya da 60 fps.',
-    ask: 'düğünümüz için drone çekimi',
+    text: 'Hava açık olduğunda mekânı ve çevresini havadan çekeriz. 4K, 50 ya da 60 fps.',
+    ask: 'yılbaşı kampanyasıyla düğün drone çekimi',
+  },
+];
+
+// Kışın çekim: ışık ve ses (yalnızca kamera tarafı)
+const WINTER = [
+  {
+    name: 'Gün batımı ışığı',
+    text: 'Aralıkta Alanya’da güneş 17.40 civarında batıyor. Dış kareleri bu yumuşak ışıkta çekeriz.',
+    link: { href: '/blog/alanya-gun-batimi-saatleri/', label: 'Ay ay gün batımı saatleri' },
+  },
+  {
+    name: 'Salon ışığında net kareler',
+    text: 'Kış düğünlerinde gecenin çoğu salonda geçer. Loş ışıkta da temiz, gürültüsüz kareler için çekimi ona göre yaparız.',
+  },
+  {
+    name: 'Yılbaşı ışıkları fonda',
+    text: 'Ağaç süsleri ve ışıklar akşam karelerinin arka planında yeni yıl havası verir.',
   },
 ];
 
 const FAQ = [
   {
+    q: 'Kampanyadan nasıl yararlanırız?',
+    a: 'Düğün tarihinizi ve yerini WhatsApp’tan yazın. Takvimimize bakıp hemen dönelim. Tarih, yazılı sözleşmeyle kesinleşir.',
+  },
+  {
     q: 'Yılbaşı gecesi düğün çekiyor musunuz?',
-    a: 'Tarihinizi WhatsApp’tan yazın, o gece için takvimimize bakıp hemen dönelim. Tarih kesinleşince yazılı sözleşmeye geçer.',
+    a: 'Tarihinizi yazın, o gece için takvimimize bakalım. Uygunsa aynı gün yazılı sözleşmeye geçeriz.',
   },
   {
-    q: 'Kışın dış çekim yapılır mı?',
-    a: 'Yapılır. Gün kısa olduğu için dış çekimi öğleden sonraya planlarız. Yağmur ihtimaline karşı yedek gün ya da kapalı mekân baştan konuşulur.',
-  },
-  {
-    q: 'Yılbaşı temalı Save the Date için ne hazırlamalıyız?',
-    a: 'Birbirini tamamlayan kıyafet renkleri, bir ışık zinciri ya da birkaç süs yeterli. Yeri ve konsepti çekimden önce birlikte belirleriz.',
-  },
-  {
-    q: 'Gelecek yılın düğünü için şimdiden tarih ayırabilir miyiz?',
-    a: 'Evet. Tarihi, yeri ve istediğiniz işi yazmanız yeterli. Tarih, yazılı sözleşmeyle kesinleşir.',
+    q: 'Gelecek yılın düğünü için şimdiden tarih alabilir miyiz?',
+    a: 'Evet. Tarihi, yeri ve istediğiniz çekimi yazmanız yeterli.',
   },
   {
     q: 'Teslimde neler var?',
@@ -128,25 +116,52 @@ const faq = {
         <span class="ny-deal__n" aria-hidden="true">%50</span>
         <span class="ny-deal__t mono" aria-hidden="true">indirim</span>
       </p>
-      <p class="lead">Siz de fırsatlardan yararlanmak için tarihinizi şimdiden alın. Alanya ve Antalya’da düğün, nişan, kına ve Save the Date çekimlerinde kışa özel %50 indirim.</p>
-      <div class="cta-row">
+      <p class="lead">Siz de fırsatlardan yararlanmak için düğün tarihinizi şimdiden alın. Alanya ve Antalya’da düğün çekiminde kışa özel %50 indirim.</p>
+      <div class="cta-row ny-cta">
         <a class="btn" href={wa(waNY)} rel="noopener">Tarihinizi şimdi alın <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="/dugun/">Düğün çekimi <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#c-h">Neler çekiyoruz <span class="arrow" aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
 
   <div class="ny-garland" aria-hidden="true"></div>
 
+  <section class="chap t-night ny-night" aria-labelledby="c-h">
+    <div class="ny-snow ny-snow--soft" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="chap__hd">
+        <p class="alt-tag mono"><b>ALT 1,7 m</b> Düğün</p>
+        <h2 id="c-h" style="display:grid">
+          <span class="wide l">Düğün gününüzde</span>
+          <span class="serif l" style="padding-left:clamp(1rem,8vw,9rem)">ne çekiyoruz.</span>
+        </h2>
+        <p class="lead">Hepsi 4K çekilir, yatay 16:9 ve dikey 9:16 teslim edilir.</p>
+      </div>
+      <ul class="rows">
+        {
+          SHOOT.map((s, i) => (
+            <li class="row">
+              <span class="row__no mono">{pad2(i + 1)}</span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <a class="row__go" href={wa(`Merhaba, ${s.ask} için teklif almak istiyoruz.`)} rel="noopener">
+                Teklif al<span class="sr">: {s.name}</span> <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <section class="chap t-ivory" aria-labelledby="k-h">
     <div class="wrap">
       <div class="chap__hd">
-        <p class="alt-tag mono"><b>ALT 1,7 m</b> Kış</p>
+        <p class="alt-tag mono"><b>ALT 1 m</b> Kış</p>
         <h2 id="k-h" style="display:grid">
-          <span class="serif l">Kış düğünü</span>
-          <span class="wide l" style="padding-left:clamp(1rem,8vw,9rem)">iyi plan ister.</span>
+          <span class="serif l">Kışın</span>
+          <span class="wide l" style="padding-left:clamp(1rem,8vw,9rem)">nasıl çekiyoruz.</span>
         </h2>
-        <p class="lead">Gün kısa, akşam uzun. Programı ışığa göre kurarız.</p>
       </div>
       <ol class="rows">
         {
@@ -169,63 +184,13 @@ const faq = {
     </div>
   </section>
 
-  <section class="chap t-night ny-night" aria-labelledby="s-h">
-    <div class="ny-snow ny-snow--soft" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="chap__hd">
-        <p class="alt-tag mono"><b>ALT 1,2 m</b> Sezon</p>
-        <h2 id="s-h" style="display:grid">
-          <span class="wide l">Yeni yıla</span>
-          <span class="serif l" style="padding-left:clamp(1rem,8vw,9rem)">ne çekiyoruz.</span>
-        </h2>
-      </div>
-      <ul class="rows">
-        {
-          SEASON.map((s, i) => (
-            <li class="row">
-              <span class="row__no mono">{pad2(i + 1)}</span>
-              <h3>{s.name}</h3>
-              <p>{s.text}</p>
-              <a class="row__go" href={wa(`Merhaba, ${s.ask} için teklif almak istiyorum.`)} rel="noopener">
-                Teklif al<span class="sr">: {s.name}</span> <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="chap t-teal" aria-labelledby="r-h">
-    <div class="wrap split">
-      <div>
-        <p class="alt-tag mono"><b>ALT 1 m</b> Teslim</p>
-        <h2 class="wide m" id="r-h" style="margin-top:1.25rem">Ne alırsınız</h2>
-        <p class="copy" style="margin-top:1.25rem">
-          Hazır paket yok. Teklifi düğününüzün süresine, yerine ve istediğiniz teslime göre hazırlıyoruz. Her şey 4K çekilir, yatay 16:9 ve dikey 9:16 teslim edilir.
-        </p>
-      </div>
-      <ol class="rows">
-        {
-          WEDDING_RECEIVE.map((r, i) => (
-            <li class="row row--3">
-              <span class="row__no mono">{pad2(i + 1)}</span>
-              <h3>{r.name}</h3>
-              <p>{r.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="chap t-ivory" aria-labelledby="f-h">
+  <section class="chap t-night" aria-labelledby="f-h">
     <div class="wrap split">
       <div>
         <p class="alt-tag mono"><b>ALT 0,5 m</b> Sorular</p>
         <h2 class="serif l" id="f-h" style="margin-top:1.25rem">Sık sorulanlar</h2>
         <p class="copy" style="margin-top:1.25rem">
-          Düğün çekiminin tamamı <a href="/dugun/">düğün sayfasında</a>. Günü saat saat planlamak için <a href="/blog/dugun-gunu-akisi/">düğün günü akışı</a>, klip ile film farkı için <a href="/blog/dugun-klibi-mi-dugun-filmi-mi/">bu yazı</a>.
+          Düğün çekiminin tamamı <a href="/dugun/">düğün sayfasında</a>. Klip ile film farkı için <a href="/blog/dugun-klibi-mi-dugun-filmi-mi/">bu yazı</a>.
         </p>
       </div>
       <Faq items={FAQ} />
@@ -331,6 +296,48 @@ const faq = {
       radial-gradient(ellipse 1.6rem 1rem at 50% 0, transparent 0.95rem, color-mix(in srgb, var(--ivory) 35%, transparent) 1rem, transparent 1.07rem) 0 0 / 3rem 2.25rem repeat-x,
       #0b0f12;
     animation: ny-glow 3s ease-in-out infinite;
+  }
+  /* Telefon: başlık, %50 ve buton ilk ekrana sığsın */
+  @media (max-width: 47.99rem) {
+    .ny-hero :global(.phero__img) {
+      height: min(56vw, 18rem);
+    }
+    .ny-hero .phero__body {
+      padding-top: calc(var(--hd-h) + min(56vw, 18rem) - 3.5rem);
+      padding-bottom: 2.5rem;
+    }
+    .ny-hero h1 {
+      margin-top: 1rem;
+    }
+    .ny-deal {
+      margin-top: 0.5rem;
+    }
+    .ny-deal__n {
+      font-size: 3.5rem;
+    }
+    .ny-hero .lead {
+      margin-top: 0.85rem;
+      font-size: 1.0625rem;
+    }
+    .ny-cta {
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .ny-cta .btn {
+      justify-content: center;
+      width: 100%;
+      min-height: 3.25rem;
+    }
+  }
+  /* Kısa ekranlı telefonlar: çerez uyarısı butonu örtmesin */
+  @media (max-width: 47.99rem) and (max-height: 47.5rem) {
+    .ny-hero :global(.phero__img) {
+      height: 36vw;
+    }
+    .ny-hero .phero__body {
+      padding-top: calc(var(--hd-h) + 36vw - 3.5rem);
+    }
   }
   @keyframes ny-fall {
     to {

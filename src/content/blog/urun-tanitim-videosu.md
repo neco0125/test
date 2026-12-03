@@ -24,7 +24,7 @@ Her ürün için aynı video işe yaramaz. Takı ile mutfak robotunun anlatılma
 | Adım adım kullanım | Kurulum ya da uygulama | Teknik ürünler, bakım ürünleri |
 | Önce ve sonra | Ürünün yarattığı fark | Temizlik, bakım, onarım ürünleri |
 
-Kısa bir tanıtım için iki türü birleştirmek çoğu zaman yeter: ürünün kendisi ve kullanım anı. Stüdyo ve kullanım anı fotoğraflarını da aynı gün çekmek isterseniz [ürün fotoğrafı çekimi](/blog/urun-fotografi-cekimi/) yazısına bakabilirsiniz.
+Kısa bir tanıtım için iki türü birleştirmek çoğu zaman yeter: ürünün kendisi ve kullanım anı. Ürün ve kullanım anı fotoğraflarını da aynı gün çekmek isterseniz [ürün fotoğrafı çekimi](/blog/urun-fotografi-cekimi/) yazısına bakabilirsiniz.
 
 ## Kısa senaryo: dört bölüm
 

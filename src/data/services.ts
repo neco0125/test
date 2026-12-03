@@ -57,7 +57,7 @@ export const GROUPS: ServiceGroup[] = [
   {
     id: 'portre',
     title: 'Portre ve aile',
-    lead: 'Aile, hamilelik ve doğum günü çekimleri. Stüdyoda ya da dışarıda.',
+    lead: 'Aile, hamilelik ve doğum günü çekimleri. Dışarıda ya da sizin seçtiğiniz mekânda.',
     items: [
       {
         name: 'Dış mekân fotoğraf çekimi',
@@ -72,7 +72,7 @@ export const GROUPS: ServiceGroup[] = [
       },
       {
         name: 'Hamile çekimi',
-        text: 'Stüdyoda ya da dış mekânda hamilelik fotoğrafları.',
+        text: 'Dış mekânda ya da sizin seçtiğiniz mekânda hamilelik fotoğrafları.',
         ask: 'hamile çekimi',
       },
       {
@@ -109,7 +109,7 @@ export const GROUPS: ServiceGroup[] = [
       },
       {
         name: 'Ürün fotoğraf çekimi',
-        text: 'E-ticaret, katalog ve sosyal medya için stüdyo ve kullanım anı fotoğrafları. Renkler bütün seride aynı tutulur.',
+        text: 'E-ticaret, katalog ve sosyal medya için ürün ve kullanım anı fotoğrafları, işletmenizde çekilir. Renkler bütün seride aynı tutulur.',
         ask: 'ürün fotoğraf çekimi',
       },
       {

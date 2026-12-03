@@ -125,5 +125,5 @@ export const OTHER_SERVICES = [
   { name: 'Portre ve aile', text: 'Dış mekân, aile, hamilelik ve doğum günü çekimleri.', href: '/hizmetler/#portre' },
   { name: 'Sosyal medya ve Reels', text: 'Instagram ve TikTok için aylık içerik: konsept, çekim, kurgu.', href: '/hizmetler/#kurumsal' },
   { name: 'Kurumsal tanıtım', text: 'Şirket ve marka filmi. Senaryo, çekim ve post-prodüksiyon.', href: '/hizmetler/#kurumsal' },
-  { name: 'Ürün fotoğrafı', text: 'E-ticaret ve katalog için stüdyo ve kullanım anı fotoğrafları.', href: '/hizmetler/#kurumsal' },
+  { name: 'Ürün fotoğrafı', text: 'E-ticaret ve katalog için ürün ve kullanım anı fotoğrafları, işletmenizde çekilir.', href: '/hizmetler/#kurumsal' },
 ];
