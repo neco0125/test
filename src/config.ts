@@ -39,7 +39,7 @@ export const LEGAL = {
   email: 'necoboz321@gmail.com',
   kep: '',
   retentionInquiry: '1 yıl',
-  updated: '2026-11-13',
+  updated: '2026-12-05',
 };
 
 /**
